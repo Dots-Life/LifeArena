@@ -1,0 +1,65 @@
+schema_version = "1.4"
+
+# Only /output is collected: final.png plus the two record files if the entrant
+# saved them. Everything else is scratch.
+artifacts = [
+    { source = "/output", destination = "output" },
+]
+
+[task]
+name = "life-arena/arena-interior-3d"
+version = "0.1.0"
+description = "Open-ended interior design brief with user-supplied floorplans and references."
+
+[metadata]
+domain = "interior_3d"
+origin = "arena-upload"
+tool_schema_version = "1.0"
+
+[agent]
+timeout_sec = 21600
+user = "arena"
+
+[verifier]
+timeout_sec = 420
+environment_mode = "separate"
+
+# The grader gets a smaller, offline sandbox of its own. It sees only Harbor's
+# collected /artifacts, never /task/assets, the agent process or model secrets.
+# It reads a PNG and a JSON file, so it needs neither Blender nor a big machine.
+[verifier.environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+network_mode = "no-network"
+workdir = "/tests"
+
+# Same shape as the video domain except memory. Cores are the one thing that
+# would obviously help here -- Cycles scales close to linearly, and a render
+# measured at 4.2s on 16 cores is about 17s on 4 -- but both entrants get the
+# same machine either way, so raising it would buy render quality rather than
+# fairness.
+#
+# Memory is 4x the video domain since 2026-09-04: an installed-harness run
+# keeps a Node CLI (1.5-2 GB with a long transcript) resident while Cycles
+# renders. 8 GB SIGKILLed two sides in the first real interior battles (opus x
+# CC case1, deepseek x CC case1), so it went to 16 GB on 2026-09-02 -- but that
+# still was not enough: battle 5bc6f6e740bb/b (opus-5 x CC) OOMed hard on 16 GB
+# (free reported 17 GB total, 249 oom hits, nine SIGKILLed pids, render never
+# finished, filed infra_failed). Now 32 GB. Both entrants get the same machine,
+# so fairness is unchanged.
+#
+# storage is larger than the video image needs: Blender unpacks to about
+# 1.5 GB before any assets arrive.
+[environment]
+build_timeout_sec = 2400
+cpus = 8
+memory_mb = 65536
+storage_mb = 20480
+network_mode = "no-network"
+workdir = "/work"
+
+[environment.env]
+ARENA_ASSETS = "/task/assets"
+ARENA_WORK = "/work"
+ARENA_OUTPUT = "/output"

@@ -1,0 +1,39 @@
+[project]
+name = "life-arena"
+version = "0.0.1"
+description = "A Human-Preference Evaluation Platform for AI Agents in Everyday Life"
+readme = "README.md"
+requires-python = ">=3.12"
+# The framework is Apache-2.0. See README.md for third-party and brand terms.
+license-files = ["LICENSE"]
+dependencies = [
+    "harbor[e2b]==0.21.0",
+    "litellm==1.104.0",
+    "numpy>=1.26",
+    "Pillow>=10.0",
+    "PyYAML>=6.0,<7",
+]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.128.0", "uvicorn>=0.38.0"]
+dev = ["life-arena[web]", "pytest>=8.0"]
+
+[project.scripts]
+life-arena = "life_arena.evaluation.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/life_arena"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+extend-exclude = ["out"]
+
+[tool.ruff.lint]
+select = ["F", "E9"]

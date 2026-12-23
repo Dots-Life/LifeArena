@@ -1,0 +1,15 @@
+schema_version = "1.4"
+[[artifacts]]
+source = "/output"
+destination = "output"
+[metadata]
+domain = "shopping"
+[agent]
+# Six hours of wall time, as on the initial leaderboard. The prompt does not state
+# the budget, and the run config sets no turn limit.
+timeout_sec = 21600
+user = "arena"
+[environment]
+cpus = 8
+memory_mb = 65536
+workdir = "/work"

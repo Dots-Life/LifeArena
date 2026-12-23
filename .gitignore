@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv
+venv
+.pytest_cache/
+.ruff_cache/
+
+# Local tools and credentials
+.DS_Store
+/.claude/
+.smoke/
+*.env
+.env.*
+!.env.example
+
+# Evaluation data and outputs
+arena_data/
+jobs/
+work/
+output/
+/out/
+results.jsonl
+*.mp4
+*.mov
+*.png
+!docs/**/*.png
+!src/life_arena/webapp/static/brand/*.png
+
+# Task inputs and sandbox builds
+tasks.yaml
+tasks.yml
+assets.jsonl
+credits.jsonl
+/tasks/**/assets/*
+!/tasks/**/assets/.gitkeep
+/tasks/**/environment/life_arena/
+/tasks/_templates/**/Dockerfile
+/tasks/_templates/*/environment/bin/arena-fetch-models
+/images/
+
+# External media
+/library/audio/music/
+/library/3d/hdri/
+/library/3d/models/

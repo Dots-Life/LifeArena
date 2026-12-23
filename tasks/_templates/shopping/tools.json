@@ -1,0 +1,142 @@
+[
+  {
+    "name": "search_ecom",
+    "description": "小红书商品搜索，支持一次传多个查询词，沿用每个查询词最多20件候选。\n搜索仅返回文字摘要：商品ID、名称、所选规格、价格和到手价，不附图片。\n选中候选后请用fetch_product核对完整规格、图片、评价和商家信息。\n摘要未提及的属性属于未知，不能据此排除；需要其他候选可换词搜索。\nArgs:\n    query: 商品查询词列表，可以同时查询多个关键词。\n    sortBy: PRICE_ASC价格升序，PRICE_DESC价格降序，SALES_QTY销量排序。\n    userId: 可选用户ID，沿用已有接口身份逻辑。",
+    "inputSchema": {
+      "properties": {
+        "query": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Query",
+          "type": "array"
+        },
+        "sortBy": {
+          "default": "SALES_QTY",
+          "enum": [
+            "PRICE_ASC",
+            "PRICE_DESC",
+            "SALES_QTY"
+          ],
+          "title": "Sortby",
+          "type": "string"
+        },
+        "userId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Userid"
+        }
+      },
+      "required": [
+        "query",
+        "sortBy",
+        "userId"
+      ],
+      "title": "search_ecom_args",
+      "type": "object",
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "fetch_product",
+    "description": "**工具描述**\n小红书商品详情获取工具：基于商品ID获取商品详细信息，包括商品名称、价格、规格、高清图片、用户评价、卖家信息等。支持批量，可同时获取多个商品的详细内容。\n\n**典型使用场景**\n- 商品调研：当需要详细了解某个商品的价格、规格、用户评价、卖家信息等，用于购买决策前的完整信息收集\n- 价格比对：当需要对比多个商品的价格、到手价、促销信息等，用于选择性价比最优的商品\n- 质量评估：当需要分析商品的评价内容、用户反馈、好评率、差评情况等，用于评估商品质量\n- 批量分析：当需要对比多个同类商品的信息时（如同一产品的不同型号、不同品牌的同类产品，把这些商品的详细信息都拿回来进行对比分析）\n\n**工具返回结果**\n- 商品页的详细信息\n- 文本内容包含完整商品名称、价格、到手价、发货时间、退货政策、商品规格、卖家信息等\n- 图片内容包含商品展示图、商品描述图、用户评价配图等\n- 卖家信息包含店铺名称、销量、粉丝数、好评率、各维度服务分（商品、物流、客服）等\n- 用户评价包含用户真实评价、评分、评价配图等\n一次最多查询12个商品。图片总量有限，优先每个有图商品展示一张；更多商品请分批查询。",
+    "inputSchema": {
+      "properties": {
+        "product_ids": {
+          "description": "商品ID列表（必填）：\n- URI短ID：[\"product-x1c\"]\n- 批量获取：[\"product-x1c\", \"product-y2d\", ...]",
+          "items": {
+            "type": "string"
+          },
+          "title": "Product Ids",
+          "type": "array",
+          "maxItems": 12
+        }
+      },
+      "required": [
+        "product_ids"
+      ],
+      "title": "fetch_product_args",
+      "type": "object",
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "search_smzdm",
+    "description": "**工具描述**\n什么值得买商品价格查询工具。在\"什么值得买\"平台上查询商品在各大电商平台（天猫、淘宝、京东、拼多多、抖音、唯品会等）的当前价格、历史价格、促销信息等。适用于跨平台比价、查询历史价格趋势等场景。\n\n**消费场景使用优先级**\n在消费决策场景中，应**优先使用 search_ecom** 在小红书站内搜索商品。只有当 search_ecom 无法找到对应商品、或用户明确需要跨平台比价（涉及淘宝、京东、拼多多等外部平台）时，才使用此工具查询\"什么值得买\"平台的价格数据，获取不同电商平台的价格对比和历史价格趋势。\n\n**典型使用场景**\n- 跨平台比价：当用户想知道一个商品在不同电商平台的价格差异（如\"这个商品在京东和淘宝哪个便宜\"\"帮我比比价\"）\n- 站内搜不到的商品：当 search_ecom 在小红书站内未找到对应商品时，作为兜底手段查询外部电商平台的价格\n- 历史价格参考：当用户想了解商品的历史价格走势，判断当前价格是否合理、是否处于低价（如\"现在买划算吗\"\"这个是最低价吗\"）\n- 消费决策辅助：当用户正在做购买决策，需要综合多平台价格、品牌、店铺等信息来做判断时\n- 指定外部平台查价：当用户明确想查某个外部电商平台上的商品价格（如\"京东上这个多少钱\"\"淘宝有卖吗\"）\n\n**与其它工具的区分**\n- 对比 search_ecom：search_ecom 是消费场景的首选工具，搜索小红书站内电商商品；search_smzdm 是补充工具，聚合了天猫、京东、拼多多等多个外部电商平台的价格数据，适合 search_ecom 找不到结果或需要跨平台比价时使用\n- 对比 hybrid_web_search：hybrid_web_search 搜索的是网页和笔记内容（评测、攻略等）；search_smzdm 专门查询结构化的商品价格数据，数据更准确、更适合比价场景\n\n**重要提示**\n- 搜索关键词应尽量避免使用特殊符号\"( ) 、 - ：\"，建议用空格代替，这样可以提高搜索匹配的成功率。例如：推荐使用\"格兰仕 微波炉 SE W0\"而非\"格兰仕 微波炉 SE(W0)\"\n- 支持按商城（天猫/淘宝/京东/拼多多/抖音/唯品会）、品牌、价格区间进行筛选\n- 支持按销量、好评率、价格升降序进行排序\n\n**工具返回结果**\n- 商品搜索结果列表，每个商品以独立区块展示，包含以下信息：\n- 商品基本信息：商品标题、当前价格、价格标签（如到手价、券后价等）\n- 品牌与店铺：品牌名称、店铺名称、所属商城（天猫/京东/拼多多等）\n- 商品属性：商品规格参数（如尺寸、颜色、型号等结构化属性数据）\n- 历史价格：近 180 天的价格走势数据（若有）\n- 销量与评价：月销量、评论数、好评率（若有）\n- 促销信息：当前促销活动和优惠信息（若有）",
+    "inputSchema": {
+      "properties": {
+        "product_query": {
+          "description": "想要查询的商品名称（必填，字符串）：\n- 格式：商品关键词，如 \"iPhone 16 Pro\"、\"戴森吸尘器 V15\"、\"海蓝之谜面霜\"\n- 建议：使用空格分隔商品名称和规格，避免使用特殊符号",
+          "title": "Product Query",
+          "type": "string"
+        },
+        "mall_name": {
+          "default": "",
+          "description": "商城名称（可选），用于限定在特定电商平台搜索，如\"天猫\"、\"淘宝\"、\"京东\"、\"拼多多\"、\"抖音\"、\"唯品会\"，多个用逗号分隔",
+          "title": "Mall Name",
+          "type": "string"
+        },
+        "brand_name": {
+          "default": "",
+          "description": "品牌名称（可选），用于按品牌筛选结果",
+          "title": "Brand Name",
+          "type": "string"
+        },
+        "min_price": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "最低价格（可选，整数），与 max_price 配合使用限定价格区间",
+          "title": "Min Price"
+        },
+        "max_price": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "最高价格（可选，整数），必须大于 min_price",
+          "title": "Max Price"
+        },
+        "sort": {
+          "default": "",
+          "description": "排序方式（可选）：\n- \"sale_qty\": 按销量排序\n- \"good_comments_share\": 按好评率排序\n- \"price_asc\": 价格从低到高\n- \"price_desc\": 价格从高到低",
+          "title": "Sort",
+          "type": "string"
+        },
+        "fields": {
+          "default": "",
+          "description": "指定返回字段（可选），如 \"title,price,url\"，多个字段用英文逗号分隔，可减少冗余数据传输。默认不填，也建议不填。",
+          "title": "Fields",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_query",
+        "mall_name",
+        "brand_name",
+        "min_price",
+        "max_price",
+        "sort",
+        "fields"
+      ],
+      "title": "search_smzdm_args",
+      "type": "object",
+      "additionalProperties": false
+    }
+  }
+]

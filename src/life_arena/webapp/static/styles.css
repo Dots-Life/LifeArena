@@ -1,0 +1,681 @@
+/* Distinguish submissions by position and label. Reserve colour for voting feedback. */
+
+:root {
+  /* surfaces */
+  --ground: #252523;
+  --card: #33302E;
+  --sunken: #23211F;
+  --raised: #413C3A;
+  --secondary: #292624;
+
+  /* text */
+  --text: #F4F0EB;
+  --text-2: #E7E1DA;
+  --text-3: #C7C2BC;
+  --text-muted: #67625B;
+
+  /* borders */
+  --line: #413D39;
+  --line-soft: #35322F;
+  --line-mid: #524D47;
+  --line-strong: #5F5A54;
+
+  /* interactive */
+  --cta: #FCFAF8;
+  --cta-hover: #F4F0EB;
+  --on-cta: #252523;
+  --positive: #41BE4B;
+  --negative: #F25550;
+  --link: #299BFF;
+
+  /* spacing scale -- the only permitted vertical/horizontal rhythm */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  /* type scale */
+  --fs-display: 26px;  --lh-display: 34px;
+  --fs-h2: 20px;       --lh-h2: 28px;
+  --fs-body: 14px;     --lh-body: 22px;
+  --fs-sm: 13px;       --lh-sm: 20px;
+  --fs-xs: 12px;       --lh-xs: 18px;
+
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --serif: ui-serif, Georgia, "Songti SC", "SimSun", serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+
+  --r-btn: 4px;
+  --r-card: 8px;
+  --r-input: 8px;
+
+  color-scheme: dark;
+}
+
+/* The one place the type scale bends. 26px display over a 375px screen gives a
+   Chinese heading barely six characters a line, which turns every card title
+   into three lines of serif before any content appears. Only the display size
+   moves -- body, small and xs are already comfortable at this width, and
+   shrinking them would cost legibility rather than buy space. */
+@media (max-width: 640px) {
+  :root { --fs-display: 22px; --lh-display: 30px; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ground);
+  color: var(--text);
+  font: 400 var(--fs-body)/var(--lh-body) var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 300;
+  letter-spacing: -.025em;
+}
+
+a { color: var(--link); text-decoration: none; }
+
+/* ---------- primitives ---------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: var(--s-6);
+}
+/* 32px of padding on each side of a 375px screen spends a sixth of the width on
+   nothing. The card still reads as a card at 16px. */
+@media (max-width: 640px) { .card { padding: var(--s-5) var(--s-4); } }
+
+/* iOS Safari zooms the page whenever a focused control's text is under 16px,
+   and never zooms back out. Our type scale tops out at 14px, so every input in
+   the app triggers it. Raising the controls to 16px on touch-capable narrow
+   screens is the only fix that does not require disabling user zoom outright --
+   which would take pinch-to-zoom away from people who need it.
+   Scoped to (pointer: coarse) so desktop keeps the 13/14px scale intact. */
+@media (max-width: 900px) and (pointer: coarse) {
+  textarea, select, input { font-size: 16px; }
+  /* The select's own rule sets --fs-sm; restate it or it wins on specificity. */
+  select { font-size: 16px; height: 42px; }
+}
+
+h2 { margin: 0 0 var(--s-2); font-size: var(--fs-display); line-height: var(--lh-display); }
+.sub {
+  color: var(--text-3); margin: 0 0 var(--s-6);
+  font-size: var(--fs-body); line-height: var(--lh-body); max-width: 64ch;
+}
+.sub-tight { margin-bottom: var(--s-4); }
+
+textarea, select, input {
+  width: 100%; background: var(--sunken); color: var(--text);
+  border: 1px solid var(--line-mid); border-radius: var(--r-input);
+  padding: var(--s-2) var(--s-3); font: inherit; resize: vertical;
+  transition: border-color .12s;
+}
+textarea::placeholder { color: var(--text-muted); }
+textarea:focus, select:focus, input:focus { outline: none; border-color: var(--line-strong); }
+textarea { min-height: 96px; line-height: var(--lh-body); padding: var(--s-3); }
+select {
+  appearance: none; height: 38px; padding: 0 var(--s-6) 0 var(--s-3);
+  font-size: var(--fs-sm);
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-3) 50%),
+                    linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 11px) 52%;
+  background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
+}
+
+/* Only "colour" in the app is the inverted CTA. */
+button.primary {
+  background: var(--cta); color: var(--on-cta); border: 0;
+  height: 38px; padding: 0 var(--s-4); border-radius: var(--r-btn); font: inherit;
+  font-size: var(--fs-body); font-weight: 500; cursor: pointer; transition: background .12s;
+}
+button.primary:hover:not(:disabled) { background: var(--cta-hover); }
+button.primary:disabled { opacity: .5; cursor: not-allowed; }
+
+button.ghost {
+  background: transparent; color: var(--text-2); border: 1px solid var(--line);
+  height: 30px; padding: 0 var(--s-3); border-radius: var(--r-btn); font: inherit;
+  font-size: var(--fs-sm); cursor: pointer; transition: background .12s, color .12s;
+}
+button.ghost:hover { background: var(--card); color: var(--text); }
+
+.banner {
+  border: 1px solid var(--line); border-left-width: 2px; border-radius: var(--r-card);
+  padding: var(--s-3) var(--s-4); font-size: var(--fs-sm); color: var(--text-3);
+  background: var(--sunken); margin-bottom: var(--s-4); line-height: var(--lh-sm);
+}
+.banner strong { color: var(--text); font-weight: 500; }
+.banner code {
+  font-family: var(--mono); font-size: 11.5px; color: var(--text-3);
+  word-break: break-all;
+}
+/* A warning means "you cannot start yet"; an error means "that attempt
+   failed". Both need to be distinguishable from ordinary copy at a glance. */
+.banner.warn { border-left-color: var(--text-3); }
+.banner.err { border-left-color: var(--negative); color: var(--text-2); }
+
+/* ---------- battle ---------- */
+
+.brief-strip {
+  border: 1px solid var(--line); background: var(--card);
+  border-radius: var(--r-card); padding: var(--s-3) var(--s-4);
+  margin-bottom: var(--s-3);
+  font-size: var(--fs-body); color: var(--text-2); line-height: var(--lh-body);
+}
+.brief-strip .cap {
+  font-size: var(--fs-xs); color: var(--text-muted);
+  margin-bottom: var(--s-1); letter-spacing: .05em;
+}
+/* The user's uploaded inputs (floor plan, reference images), shown under the
+   brief -- shared prompt material, not a blind deliverable. */
+.input-assets {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+.input-assets .input-cap {
+  font-size: var(--fs-xs); color: var(--text-muted); letter-spacing: .05em;
+  margin-right: var(--s-1);
+}
+.input-thumb {
+  display: inline-block; line-height: 0; border: 1px solid var(--line);
+  border-radius: 6px; overflow: hidden;
+  padding: 0; background: none; cursor: zoom-in;
+}
+.input-thumb img { height: 56px; width: auto; display: block; }
+.input-thumb:hover { border-color: var(--cta); }
+.input-file {
+  font-size: var(--fs-xs); color: var(--text-2); border: 1px solid var(--line);
+  border-radius: 6px; padding: 2px 8px; text-decoration: none;
+}
+.input-file:hover { border-color: var(--cta); }
+button.input-file { background: none; cursor: pointer; font-family: inherit; }
+.input-dir { flex-basis: 100%; font-size: var(--fs-xs); color: var(--text-2); }
+.input-dir > summary { cursor: pointer; color: var(--text-3); }
+.input-dir-items {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2);
+  margin-top: var(--s-1); padding-left: var(--s-3);
+}
+.text-view {
+  margin: 0; width: min(1100px, 92vw); max-height: 86vh; overflow: auto;
+  padding: var(--s-4); border-radius: 6px; background: var(--secondary);
+  color: var(--text-2); font: 12px/1.6 var(--mono);
+  white-space: pre-wrap; word-break: break-all;
+}
+.input-model { flex-basis: 100%; }
+.input-model-cap { font-size: var(--fs-xs); color: var(--text-3); margin-bottom: var(--s-1); }
+.input-model-view { height: 420px; }
+
+/* One zoomable overlay for input assets and finished images. */
+body:has(.lightbox[open]) { overflow: hidden; }
+.artifact-image { cursor: zoom-in; }
+.lightbox {
+  border: none; padding: 0; margin: auto; background: transparent;
+  width: 96vw; height: 94vh; max-width: 100vw; max-height: 100vh;
+  overflow: hidden;
+}
+.lightbox::backdrop { background: rgb(0 0 0 / .86); }
+.lightbox-body {
+  width: 100%; height: 100%; display: flex;
+  align-items: center; justify-content: center;
+  overflow: hidden; touch-action: none; overscroll-behavior: contain;
+}
+.lightbox-media {
+  max-width: 100%; max-height: 100%; width: auto; height: auto;
+  object-fit: contain; display: block; flex-shrink: 0; user-select: none;
+  transform-origin: center; border-radius: 6px;
+  box-shadow: 0 12px 48px rgb(0 0 0 / .5);
+}
+.lightbox-close, .lightbox-nav, .lightbox-counter, .lightbox-hint {
+  position: absolute; z-index: 1; color: #fff; background: rgb(0 0 0 / .75);
+}
+.lightbox-close, .lightbox-nav {
+  width: 40px; height: 40px; padding: 0;
+  border: 1px solid rgb(255 255 255 / .4); border-radius: 50%;
+  font-size: 26px; line-height: 1; cursor: pointer;
+}
+.lightbox-close { top: 10px; right: 10px; }
+.lightbox-nav { top: 50%; transform: translateY(-50%); font-size: 32px; }
+.lightbox-nav:disabled { opacity: .35; cursor: default; }
+.lightbox-prev { left: 10px; }
+.lightbox-next { right: 10px; }
+.lightbox-counter {
+  top: 10px; left: 50%; transform: translateX(-50%);
+  padding: 4px 12px; border-radius: 20px; font-size: var(--fs-sm);
+}
+.lightbox-hint {
+  bottom: 10px; left: 50%; transform: translateX(-50%);
+  padding: 4px 12px; border-radius: 20px; font-size: var(--fs-xs);
+  white-space: nowrap; pointer-events: none;
+}
+
+@media (max-width: 880px) {
+  .brief-strip { padding: var(--s-2) var(--s-3); margin-bottom: var(--s-2); }
+}
+
+/* Keep the pair together in a single frame. */
+.stage {
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--r-card); overflow: hidden;
+}
+/* The vote bar attaches directly underneath, so the seam between them must be
+   square -- otherwise two rounded corners meet in the middle of one panel. */
+.stage:has(+ .votebar) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+/* Declared before the stacking breakpoint below, not after. A media query adds
+   no specificity, so an equally specific rule placed later in the sheet wins at
+   every width -- putting these two after the block would hand the first entry
+   its vertical rule back on exactly the screens that block exists to take it
+   away from. */
+.entry { display: flex; flex-direction: column; min-width: 0; }
+.entry:first-child { border-right: 1px solid var(--line); }
+
+/* Stacking is forced on us by width, but it must not turn the comparison into a
+   memory test. Two things keep it a comparison: each viewer is capped so both
+   fit within roughly one screen, and the vote bar sticks to the bottom so the
+   verdict is always one tap away from whichever side is currently in view. */
+@media (max-width: 880px) {
+  .stage { grid-template-columns: 1fr; }
+  /* Two viewers + two headers (40px) + two feet (36px) + the sticky vote bar
+     (~86px) + the brief strip. 32dvh each leaves the pair just inside one
+     screen. dvh, not vh: on mobile Safari vh is the *expanded* viewport, so a
+     vh-sized pair overflows exactly while the URL bar is showing. */
+  .stage { --viewer-max: 32dvh; }
+  .entry:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+.entry header {
+  display: flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-2) var(--s-4); min-height: 40px;
+  border-bottom: 1px solid var(--line);
+}
+.entry .tag {
+  width: 18px; height: 18px; border-radius: 3px; display: grid; place-items: center;
+  font-size: 11px; font-weight: 500; color: var(--text-3);
+  border: 1px solid var(--line-mid); background: var(--sunken);
+}
+.entry .who { font-size: var(--fs-body); font-weight: 500; line-height: 1.2; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entry .who .model { color: var(--text-muted); font-weight: 400; }
+.entry .state { margin-left: auto; font-size: var(--fs-xs); color: var(--text-muted); flex-shrink: 0; }
+
+/* Give both submissions equal space even when the media dimensions differ. */
+.viewer {
+  position: relative;                              /* the media is taken out of flow */
+  aspect-ratio: var(--viewer-aspect, 16 / 10);
+  /* Keep the vote bar reachable without scrolling. --viewer-max is the single
+     knob the breakpoints turn: side by side, one viewer's height is the whole
+     budget; stacked, two of them plus their headers and feet must fit, so it
+     roughly halves. */
+  max-height: var(--viewer-max, 62vh);
+  background: #1a1817;
+  overflow: hidden;
+  /* Centres the in-flow placeholder (spinner, status text, error). The media
+     is absolutely positioned so it ignores this and still fills the box; drop
+     it and the "working..." state sticks to the top-left corner. */
+  display: grid;
+  place-items: center;
+}
+/* Absolutely positioned rather than sized in percentages: a percentage
+   max-height against a box whose own height comes from aspect-ratio is treated
+   as indefinite, and the video overflowed its panel by 400px. Out of flow, the
+   media contributes nothing to the box and fills it exactly. */
+.artifact-video, .artifact-image {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain; display: block;
+}
+.viewer-placeholder {
+  color: var(--text-muted); font-size: var(--fs-sm); text-align: center;
+  padding: var(--s-5); line-height: var(--lh-sm);
+}
+.viewer-placeholder.error { color: var(--negative); }
+
+.entry .foot {
+  padding: var(--s-2) var(--s-4); border-top: 1px solid var(--line);
+  font-size: var(--fs-xs); color: var(--text-muted); min-height: 36px;
+  display: flex; align-items: center;
+}
+.statline { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.statline b { color: var(--text-3); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.spinner {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 1.5px solid var(--line-mid); border-top-color: var(--text-3);
+  animation: spin .9s linear infinite; margin: 0 auto var(--s-2);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- vote ---------- */
+
+/* Hangs off the bottom edge of the stage: no top border, bottom corners
+   rounded, so the two read as one object rather than a floating toolbar. */
+/* Flush with .stage on both edges. An inset drawer (this was width:90%) reads
+   as a misalignment rather than as a deliberate attachment -- the vote bar is
+   the foot of the comparison, so it shares its exact left/right edge. */
+.votebar {
+  width: 100%;
+  background: var(--sunken);
+  border: 1px solid var(--line); border-top: 0;
+  border-radius: 0 0 var(--r-card) var(--r-card);
+  padding: var(--s-3) var(--s-4);
+}
+.votebar .prompt {
+  text-align: center; color: var(--text-muted);
+  font-size: var(--fs-xs); margin-bottom: var(--s-2);
+}
+.votes { display: flex; gap: var(--s-2); }
+.votes button {
+  flex: 1; min-width: 0; height: 30px;
+  background: var(--secondary); border: 1px solid var(--line); color: var(--text-2);
+  border-radius: var(--r-btn); padding: 0 var(--s-3); cursor: pointer; font: inherit;
+  font-size: var(--fs-xs); font-weight: 400;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-1);
+  transition: color .12s, border-color .12s, background .12s;
+}
+.votes button svg { width: 12px; height: 12px; flex-shrink: 0; }
+/* Match keyboard focus to pointer hover. */
+.votes button:hover:not(:disabled),
+.votes button:focus-visible:not(:disabled),
+.votes button[aria-pressed="true"] {
+  color: var(--positive); border-color: var(--positive); background: rgba(65, 190, 75, .1);
+}
+.votes button[data-choice="both_bad"]:hover:not(:disabled),
+.votes button[data-choice="both_bad"]:focus-visible:not(:disabled),
+.votes button[data-choice="both_bad"][aria-pressed="true"] {
+  color: var(--negative); border-color: var(--negative); background: rgba(242, 85, 80, .1);
+}
+/* Keep the chosen button highlighted after the vote. */
+.votes button:disabled:not([aria-pressed="true"]) { color: var(--text-muted); }
+.votes button:disabled { cursor: not-allowed; }
+/* Pinned for exactly as long as the stage is stacked, so this breakpoint tracks
+   the stacking one at 880px rather than the button-reflow one at 720px. They
+   were mismatched: between 720 and 880 the entries stacked while the vote bar
+   stayed in flow, which put it ~20px below the fold on a portrait tablet --
+   precisely the scroll-away-to-vote problem stacking creates. */
+@media (max-width: 880px) {
+  /* Sticks to the bottom of the viewport for as long as the stage is on screen,
+     then releases into the flow. Scrolling between the two entries no longer
+     costs the judge sight of the buttons, which is what makes a stacked layout
+     still a comparison rather than a recall exercise.
+     The stage's bottom corners stay square against it (the :has rule above),
+     so it reads as attached whether it is pinned or resting. */
+  .votebar {
+    position: sticky;
+    bottom: 0;
+    z-index: 15;
+    /* env() is 0 on everything without a home indicator, so this is a no-op on
+       Android and desktop and clears the gesture bar on iOS. */
+    padding-bottom: calc(var(--s-3) + env(safe-area-inset-bottom));
+    /* Pinned over the page it needs its own top edge back -- unpinned it is
+       flush with the stage and the border would double up, so it is drawn as a
+       shadow rather than as a border. */
+    box-shadow: 0 -1px 0 var(--line), 0 -8px 20px rgba(0, 0, 0, .35);
+  }
+}
+
+@media (max-width: 720px) {
+  .votes { flex-wrap: wrap; }
+  /* Two per row rather than four squeezed into 375px, and 38px tall so each is
+     an honest thumb target -- 30px was a mouse-sized button. */
+  .votes button { flex: 1 1 calc(50% - var(--s-1)); height: 38px; font-size: var(--fs-sm); }
+  .votes button svg { display: none; }
+}
+
+/* ---------- lists ---------- */
+
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+th, td { text-align: left; padding: var(--s-3); border-bottom: 1px solid var(--line); }
+th { color: var(--text-muted); font-weight: 400; font-size: var(--fs-xs); letter-spacing: .05em; }
+td { color: var(--text-3); }
+td:first-child { color: var(--text); }
+/* Numbers line up on the right or they do not line up at all. */
+th:not(:first-child), td.num { text-align: right; }
+td.num { font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+td.empty { text-align: center; }
+
+/* Seven columns will not fit a phone. Squeezing them made "都不行" wrap to one
+   character per line and the model name break mid-token, which is unreadable in
+   a different way from being cut off. The table keeps its real width and the
+   card scrolls it horizontally instead -- the model name stays pinned so the
+   row you are reading never loses its label. */
+@media (max-width: 640px) {
+  .card:has(> table) { padding: var(--s-5) 0; }
+  .card:has(> table) > :not(table) { padding: 0 var(--s-5); }
+  table {
+    display: block; overflow-x: auto; white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  th, td { padding: var(--s-3) var(--s-2); }
+  th:first-child, td:first-child {
+    position: sticky; left: 0;
+    background: var(--card);
+    padding-left: var(--s-5);
+  }
+  /* Numeric columns are all short; letting them keep the wider gutter would
+     push the scroll further than the content warrants. */
+  th:not(:first-child), td.num { padding-left: var(--s-3); }
+  td:last-child, th:last-child { padding-right: var(--s-5); }
+}
+
+.empty { color: var(--text-muted); text-align: center; padding: var(--s-7) 0; font-size: var(--fs-body); }
+
+/* Multi-shot deliverables. The strip sits under the image rather than over
+   it: an overlay would cover part of the very thing being judged, and both
+   sides must show the same amount of picture. */
+.shot-wrap {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; gap: var(--s-2);
+}
+/* 主图要回到排版里：通用的 .artifact-image 是绝对定位、铺满整格，留着它，
+   缩略图条就成了第一个排版元素，被顶到最上面，和「效果图 / 3D 空间」标签叠在
+   一起。 */
+.shot-wrap > .artifact-image, .shot-wrap > .artifact-video {
+  position: relative; inset: auto; height: auto; flex: 1 1 0; min-height: 0;
+}
+/* 主图和转台二选一显示，藏起来的那个不能占地方（display:block 会盖过 hidden）。 */
+.shot-wrap > [hidden] { display: none; }
+.shot-strip { display: flex; gap: var(--s-2); flex: 0 0 auto; overflow-x: auto; }
+.shot {
+  flex: 0 0 auto; padding: 0; border: 2px solid transparent; border-radius: 4px;
+  background: none; cursor: pointer; line-height: 0;
+}
+.shot img { height: 46px; width: auto; border-radius: 2px; display: block; }
+.shot[aria-current="true"] { border-color: var(--cta); }
+.shot:focus-visible { outline: 2px solid var(--cta); outline-offset: 2px; }
+.shot { position: relative; }
+.shot-badge {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: #fff; font-size: 15px; text-shadow: 0 1px 3px rgba(0,0,0,.8);
+  pointer-events: none;
+}
+
+.mono, .entry .who .model, td.model-name {
+  font-family: var(--mono);
+  font-size: .92em;
+  letter-spacing: -.01em;
+}
+
+/* ---------- 3D viewer and tabs ---------- */
+/* Media inside .viewer is absolutely positioned (inset 0), so anything that
+   must sit *above* it -- the tab row, and each pane as a positioning root --
+   needs its own stacking. The tab row takes its own strip along the top and
+   the panes start below it: floated over the picture it covered the corner of
+   the very thing being judged. Panes are absolute layers, so the gallery's
+   <img> positions against its own pane rather than covering the tabs. */
+.viewer-tabs {
+  position: absolute; top: 0; left: 0; right: 0; height: 36px; z-index: 3;
+  display: flex; gap: 6px; align-items: center; padding: 0 8px;
+}
+.viewer-pane { position: absolute; inset: 0; }
+.viewer-tabs ~ .viewer-pane { top: 36px; }
+/* 交付欠缺的那一条横幅。和 .viewer-tabs 一样浮在画面上方 —— .viewer 的子元素
+   都是 inset:0 的绝对定位，静态流里的段落会被 3D 画布整个盖住。压在顶边而不是
+   顶在外面，是因为它必须和模型同时可见：评委要一边转一边记着"这张图是缺的"。
+   model3d 的滑杆在底边，不会打架。 */
+.viewer-note {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+  margin: 0; padding: var(--s-2) var(--s-4);
+  background: rgba(26, 24, 23, .88);
+  border-bottom: 1px solid var(--negative);
+  color: var(--text-2); font-size: var(--fs-xs); line-height: var(--lh-sm);
+}
+.viewer-pane[hidden] { display: none; }
+.viewer-tab {
+  padding: 3px 12px; font-size: var(--fs-small); border-radius: 999px;
+  background: rgba(20, 18, 16, 0.72); border: 1px solid var(--line);
+  backdrop-filter: blur(3px);
+}
+.viewer-tab[aria-current="true"] { background: var(--cta); color: var(--on-cta); border-color: var(--cta); }
+.m3d-wrap { display: flex; flex-direction: column; height: 100%; }
+.m3d-wrap canvas { flex: 1 1 auto; min-height: 0; object-fit: cover; }
+/* 加载中、加载失败的那行字放在画面正中。排在顶上会被「交付欠缺」的横幅盖住，
+   评委只看到一块黑。 */
+.m3d-wrap > .viewer-placeholder { flex: 1 1 auto; display: grid; place-items: center; }
+.m3d-bar { background: rgba(20, 18, 16, 0.85); border-radius: 0 0 8px 8px; padding: 6px 10px; }
+.m3d-wrap canvas { width: 100% !important; display: block; border-radius: 8px; }
+.m3d-bar { display: flex; gap: 8px; align-items: center; padding: 6px 2px; flex-wrap: wrap; }
+.m3d-btn { padding: 2px 10px; font-size: var(--fs-xs, 11px); }
+.m3d-cut { flex: 1; min-width: 90px; accent-color: var(--cta); }
+.m3d-cutlabel { font-size: var(--fs-xs, 11px); color: var(--muted, #888); }
+.m3d-wrap canvas:focus { outline: none; }
+.m3d-wrap.m3d-active canvas { box-shadow: 0 0 0 3px var(--link); }
+.m3d-keyhint { font-size: var(--fs-xs, 11px); color: var(--muted, #888); flex-basis: 100%; }
+.m3d-wrap.m3d-active .m3d-keyhint { color: var(--link); font-weight: 600; }
+.shot-play { font-size: 13px; display: grid; place-items: center; }
+
+/* 评审理由：必填，所以给它和投票按钮同等的视觉分量 */
+.vote-reason { display: grid; gap: 6px; margin: 8px 0 10px; }
+.vote-reason textarea {
+  width: 100%; resize: vertical; font: inherit; padding: 8px 10px;
+  border-radius: 8px; border: 1px solid var(--line, #3a3a38);
+  background: var(--panel, #232320); color: inherit;
+}
+/* The box must be told not to grow: as a bare flex item with no width of its
+   own it took the whole free row (measured 942px) and shoved its own label to
+   the far right, which read as two unrelated controls. */
+.vote-reason .flag-line {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  font-size: .85em; color: var(--muted, #9a9a95);
+  cursor: pointer; width: fit-content; user-select: none;
+}
+.vote-reason .flag-line input[type="checkbox"] {
+  flex: 0 0 auto; width: 14px; height: 14px; margin: 0; cursor: pointer;
+}
+
+/* 勾了「题目有问题」才出现跳过：先说清哪里坏了，再决定要不要放弃这一对。 */
+.vote-reason .flag-row {
+  display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap;
+}
+.vote-reason .flag-row #btn-skip {
+  font-size: .85em; padding: 2px 10px; height: 24px; cursor: pointer;
+}
+
+/* 评委反馈会长到几百条，让它自己滚，别把下面的题库推到屏幕外 */
+#feedback-list {
+  max-height: 420px;
+  overflow-y: auto;
+  /* 贴着滚动条留一点，免得文字被压在轨道下面 */
+  padding-right: 6px;
+}
+
+/* 评委进度表：一致率那列是要横向对比的，等宽数字才对得齐 */
+#voter-stats td:nth-child(n+2) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 评委反馈条目 ---------- */
+.fb {
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  padding: var(--s-3) var(--s-4);
+  margin-bottom: var(--s-3);
+  background: var(--sunken);
+}
+.fb-flagged { border-color: #c2554d; }
+.fb-head {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: var(--s-2) var(--s-3);
+  font-size: var(--fs-xs);
+}
+.fb-seq { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+/* 选手名较长，让这一段吃掉剩余宽度，结论标签始终跟在它后面而不是被挤走 */
+.fb-pair { color: var(--text-3); }
+.fb-pair i { color: var(--text-muted); font-style: normal; margin: 0 .4em; }
+.fb-verdict { color: var(--text); font-weight: 500; }
+.fb-equal { color: var(--text-muted); font-weight: 400; }
+.fb-tag {
+  color: var(--text-muted); border: 1px solid var(--line);
+  border-radius: 999px; padding: 0 .5em; font-size: var(--fs-xs);
+}
+.fb-bad { color: #c2554d; border-color: #c2554d; }
+.fb-meta {
+  color: var(--text-muted); font-size: var(--fs-xs);
+  margin-top: 2px;
+}
+.fb-comment { color: var(--text); margin-top: var(--s-2); }
+
+/* 数字列右对齐，文本列左对齐。 */
+th.txt, td.txt { text-align: left; }
+
+.shopping-review {position:absolute;inset:0;padding:16px;overflow:auto;text-align:left;box-sizing:border-box}
+.shopping-review .shopping-answer,.shopping-review .product-text,.shopping-review .answer-text {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.shopping-review details {margin:12px 0;padding:10px;border:1px solid #8884;border-radius:6px}
+.shopping-review summary {cursor:pointer;font-weight:600}
+.shopping-review .product-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shopping-review figure {margin:0}.shopping-review img {width:100%;height:auto}.shopping-review figcaption {font-size:12px}
+
+.shopping-review .shopping-answer.formatted {white-space:normal}.shopping-review table {width:100%;border-collapse:collapse;font-size:14px}.shopping-review th,.shopping-review td {padding:8px;border:1px solid #8885;text-align:left}.shopping-review h1 {font-size:22px}.shopping-review h2 {font-size:19px}
+
+/* Shopping review: keep the original answer, progressively disclose evidence. */
+.shopping-review .shopping-answer.is-collapsed {max-height:260px;overflow:hidden;mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}
+.shopping-review .shopping-expand {display:block;margin:8px 0 18px;padding:5px 0;background:none;border:0;color:var(--text-2);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.shopping-review .shopping-expand[hidden] {display:none}
+.shopping-review .shopping-answer h1 {font-size:18px;line-height:1.4;margin:0 0 12px}
+.shopping-review .shopping-answer h2 {font-size:16px;line-height:1.4;margin:16px 0 8px}
+.shopping-review details {margin:8px 0;padding:9px 10px}
+.shopping-review > details {background:transparent;border-color:var(--line)}
+.shopping-review summary {font-size:13px;font-weight:500}
+.shopping-review .product-card>summary {display:flex;flex-wrap:wrap;gap:4px 10px}
+.shopping-review .product-meta {color:var(--text-3);font-size:12px}
+.shopping-review .product-gallery {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.shopping-review .product-gallery img {height:108px;object-fit:contain;background:#fff;border-radius:4px}
+.shopping-review figcaption {font-size:10px;color:var(--text-3);overflow-wrap:anywhere}
+.shopping-review .product-specs {font-size:13px}
+
+/* One shared, optional shopping checklist beside the compared answers. */
+#pv-judge.shopping-with-checks {display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+#pv-judge.shopping-with-checks[hidden] {display:none}
+#pv-judge.shopping-with-checks>.brief-strip {grid-column:1;grid-row:1;margin:0}
+#pv-judge.shopping-with-checks>.stage {grid-column:1;grid-row:2}
+#pv-judge.shopping-with-checks>.votebar {grid-column:1;grid-row:3;position:sticky;bottom:0;z-index:5;background:var(--bg,var(--card));border:1px solid var(--line);padding:12px}
+.shopping-check-sidebar {grid-column:2;grid-row:1/span 4;position:sticky;top:16px;max-height:calc(100vh - 40px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.shopping-check-sidebar h2 {font-size:17px;margin:0 0 4px}
+.check-hint,.check-save,.check-counts {font-size:12px;color:var(--text-3);margin:8px 0}
+.shopping-check-table {width:100%;border-collapse:collapse;table-layout:fixed}
+.shopping-check-table th,.shopping-check-table td {padding:10px 2px;border-bottom:1px solid var(--line);vertical-align:middle}
+.shopping-check-table th {text-align:left;font-weight:400;font-size:12px;line-height:1.6;width:auto;overflow-wrap:anywhere}
+.shopping-check-table thead th:not(:first-child) {width:80px;text-align:center}
+.shopping-check-table .check-options {white-space:nowrap;text-align:center}
+.check-options button {font-size:12px;width:24px;height:26px;min-height:0;padding:0;margin:0 1px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--text-3);cursor:pointer}
+.check-options button[aria-pressed="true"] {background:#486c57;color:white;border-color:#7fac8d}
+.check-options button[data-value="fail"][aria-pressed="true"] {background:#9a4343;border-color:#dc8b8b}
+.check-options button[data-value="unknown"][aria-pressed="true"] {background:#826727;border-color:#c7a756}
+.check-reason {width:100%;font-size:12px;margin-top:8px}
+#pv-judge.shopping-with-checks>.panel-reveal {grid-column:1}
+@media(max-width:1050px){
+ #pv-judge.shopping-with-checks {grid-template-columns:minmax(0,1fr)}
+ .shopping-check-sidebar {grid-column:1;grid-row:3;position:static;max-height:360px}
+ #pv-judge.shopping-with-checks>.votebar {grid-row:4}
+}

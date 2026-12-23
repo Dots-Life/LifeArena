@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Fetch a Xiaohongshu (小红书) note's text and image URLs, for design reference.
+
+    fetch-note <noteId|url> [<noteId|url> ...]
+    fetch-note --json <noteId> ...
+
+Prints each note's title, author, engagement, body text, and image URLs. The
+images are HTTP URLs -- download them (curl) and look at them if you want the
+visuals. Read-only.
+
+The note service is not part of this repository: point ARENA_FETCH_NOTE_URL at
+your own. Interface it must provide:
+
+    POST $ARENA_FETCH_NOTE_URL
+    {"noteIds": ["<24-hex note id>", ...], "commentLimit": <int>}
+    -> {"code": 0, "msg": "...", "data": [
+         {"title", "content", "nickName", "likes", "collects", "type", "url",
+          "coverUrl", "imageVoList": [{"url": ...}, ...]}, ...]}
+
+--json prints "data" as returned; the fields above are what the text view reads.
+
+Any other "code" is reported as an error with "msg".
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import urllib.request
+
+ENDPOINT = os.environ.get(
+    "ARENA_FETCH_NOTE_URL", "https://xxx.xx/api/note/fetchNoteDetails")
+_ID = re.compile(r"[0-9a-f]{24}")
+
+
+def _note_id(arg: str) -> str | None:
+    """A note id from a raw id or any URL that contains one."""
+    m = _ID.search(arg)
+    return m.group(0) if m else None
+
+
+def _fetch(note_ids: list[str], comment_limit: int) -> list[dict]:
+    body = json.dumps({"noteIds": note_ids, "commentLimit": comment_limit}).encode()
+    req = urllib.request.Request(
+        ENDPOINT, data=body,
+        headers={"Content-Type": "application/json", "User-Agent": "life-arena"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        payload = json.loads(resp.read())
+    if payload.get("code") != 0:
+        raise SystemExit(f"fetch-note: gateway said: {payload.get('msg')!r}")
+    return payload.get("data") or []
+
+
+def _print_human(note: dict) -> None:
+    imgs = [
+        i.get("url") for i in (note.get("imageVoList") or []) if i.get("url")
+    ]
+    if not imgs and note.get("coverUrl"):
+        imgs = [note["coverUrl"]]
+    print("=" * 70)
+    print(f"标题: {note.get('title') or '(无标题)'}")
+    print(f"作者: {note.get('nickName') or '?'}  "
+          f"赞 {note.get('likes', '?')}  收藏 {note.get('collects', '?')}  "
+          f"类型 {note.get('type') or note.get('noteType') or '?'}")
+    if note.get("url"):
+        print(f"链接: {note['url']}")
+    print("-" * 70)
+    print((note.get("content") or "").strip() or "(无正文)")
+    if imgs:
+        print("-" * 70)
+        print(f"配图 {len(imgs)} 张（下载后可观察）:")
+        for i, u in enumerate(imgs, 1):
+            print(f"  [{i}] {u}")
+
+
+def main(argv: list[str]) -> int:
+    args = [a for a in argv if a != "--json"]
+    as_json = "--json" in argv
+    if not args:
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+
+    ids, bad = [], []
+    for a in args:
+        nid = _note_id(a)
+        (ids.append(nid) if nid else bad.append(a))
+    if bad:
+        print(f"fetch-note: 无法从这些参数解析出 24 位笔记ID: {bad}", file=sys.stderr)
+    if not ids:
+        return 2
+
+    notes = _fetch(ids, comment_limit=0)
+    if as_json:
+        print(json.dumps(notes, ensure_ascii=False, indent=2))
+        return 0
+    if not notes:
+        print("fetch-note: 网关没有返回任何笔记（ID 可能无效或已删除）。", file=sys.stderr)
+        return 1
+    for note in notes:
+        _print_human(note)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

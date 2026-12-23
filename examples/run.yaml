@@ -1,0 +1,36 @@
+# Minimal evaluation example for one model and an external task library.
+# Paths are relative to this file. The model and endpoint are placeholders.
+schema_version: 2
+
+run:
+  tasks: [../out/library/tasks]   # task library: children hold arena_task.json
+  harness: [claude-code]
+  model: [example]                        # alias recorded with every result
+  # Set run.image if the supplied task package has no execution environment.
+  sandbox: docker                         # or e2b (needs E2B_API_KEY)
+  workspace: ../out/workspace             # prepared tasks and trial directories
+  out: ../out/results.jsonl
+  concurrency: 1
+  max_attempts: 3                         # only execution failures are retried
+
+task:
+  agent: {timeout_sec: 21600}  # six hours, the arena budget
+  verifier: {timeout_sec: 600}
+
+harness:
+  kwargs:
+    version: 2.1.240                      # Claude Code version installed in the sandbox
+    max_turns: null
+  skills: []
+
+model:
+  name: example-model
+  api_model: example-model
+  endpoint: https://api.example.com/v1
+  protocol: openai_chat                   # or anthropic_messages / openai_responses
+  credential: {env: MODEL_API_KEY}
+  capabilities: {tools: true, images: true}
+  thinking_pattern: none
+
+max_output_tokens: 32000
+environment: {}

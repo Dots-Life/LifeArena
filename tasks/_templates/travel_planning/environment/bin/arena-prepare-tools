@@ -1,0 +1,24 @@
+#!/bin/sh
+# Run as root by ArenaDockerEnvironment (life_arena.environments.docker) when
+# the sandbox comes up, before the agent.
+# Prints no key.
+set -eu
+umask 077
+
+# The key file life-web-mcp.py reads (--credential-file), from the task env.
+mkdir -p /tmp/life-web
+python3 - > /tmp/life-web/credentials.json <<'PY'
+import json, os, sys
+keys = {"web_search": os.environ["SERPERDEV_TOKEN"].strip(), "web_read": os.environ["JINA_TOKEN"].strip()}
+if not all(keys.values()):
+    sys.exit("SERPERDEV_TOKEN and JINA_TOKEN must not be empty")
+print(json.dumps(keys))
+PY
+chown -R arena /tmp/life-web
+
+# The dots probe. Same tools as the life-dots server in task.toml: the server
+# trusts a report only for exactly the set it was started with.
+python3 /opt/travel/mcp/life-dots-mcp.py --preflight --report /tmp/life-dots/health.json \
+  --enable fetch_note --enable fetch_poi --enable get_distance --enable get_poi \
+  --enable get_poi_nearby --enable get_weather_info --enable search_xhs
+chmod -R a+rX /tmp/life-dots

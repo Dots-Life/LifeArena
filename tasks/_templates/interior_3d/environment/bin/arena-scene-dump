@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Write a JSON summary of a .blend next to the render.
+#
+# Blender's python is the only interpreter with bpy, so this drives Blender
+# rather than importing anything. --factory-startup keeps a stray user config
+# out of the reading; -noaudio because the image has no sound device and
+# Blender otherwise spends a second failing to find one.
+set -euo pipefail
+blend="${1:-/output/scene.blend}"
+out="${2:-/output/scene.json}"
+if [ ! -f "$blend" ]; then
+  echo "arena-scene-dump: no such .blend: $blend" >&2
+  echo "Save the scene you rendered from first, e.g. bpy.ops.wm.save_as_mainfile(filepath='$blend')" >&2
+  exit 2
+fi
+exec blender -b "$blend" --factory-startup -noaudio \
+  -P /opt/life_arena/life_arena/domains/interior_3d/scene_dump.py -- "$out"

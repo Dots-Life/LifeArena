@@ -1,0 +1,30 @@
+{
+  "version": "1.1",
+  "note": "Quick facts only. Use library.json for genre, mood, instruments, descriptions and licence.",
+  "music": [
+    {"path": "music/brittle_rille.mp3", "title": "Brittle Rille", "seconds": 229.15, "bpm": 88},
+    {"path": "music/cattails.mp3", "title": "Cattails", "seconds": 159.03, "bpm": 77},
+    {"path": "music/cello_suite_1_in_g_prelude.mp3", "title": "Cello Suite #1 in G - Prelude", "seconds": 128.9, "bpm": 88},
+    {"path": "music/chipper_doodle_v2.mp3", "title": "Chipper Doodle v2", "seconds": 172.25, "bpm": 92},
+    {"path": "music/continue_life.mp3", "title": "Continue Life", "seconds": 114.05, "bpm": null},
+    {"path": "music/dirt_rhodes.mp3", "title": "Dirt Rhodes", "seconds": 120.06, "bpm": 82},
+    {"path": "music/eighties_action.mp3", "title": "Eighties Action", "seconds": 170.97, "bpm": 132},
+    {"path": "music/fluffing_a_duck.mp3", "title": "Fluffing a Duck", "seconds": 67.37, "bpm": 122},
+    {"path": "music/groove_grove.mp3", "title": "Groove Grove", "seconds": 205.77, "bpm": 70},
+    {"path": "music/how_it_begins.mp3", "title": "How it Begins", "seconds": 190.07, "bpm": 96},
+    {"path": "music/i_feel_you.mp3", "title": "I Feel You", "seconds": 188.06, "bpm": 120},
+    {"path": "music/impact_prelude.mp3", "title": "Impact Prelude", "seconds": 202.97, "bpm": 80},
+    {"path": "music/living_voyage.mp3", "title": "Living Voyage", "seconds": 208.59, "bpm": 122},
+    {"path": "music/motivator.mp3", "title": "Motivator", "seconds": 237.82, "bpm": 126},
+    {"path": "music/night_cave.mp3", "title": "Night Cave", "seconds": 110.21, "bpm": 104},
+    {"path": "music/nu_flute.mp3", "title": "Nu Flute", "seconds": 82.81, "bpm": 60},
+    {"path": "music/on_the_passing_of_time.mp3", "title": "On the Passing of Time", "seconds": 225.04, "bpm": 80},
+    {"path": "music/semi_funk.mp3", "title": "Semi-Funk", "seconds": 128.08, "bpm": 82},
+    {"path": "music/smooth_move.mp3", "title": "Smooth Move", "seconds": 64.05, "bpm": 120},
+    {"path": "music/stringed_disco.mp3", "title": "Stringed Disco", "seconds": 174.97, "bpm": 118},
+    {"path": "music/the_forest_and_the_trees.mp3", "title": "The Forest and the Trees", "seconds": 94.25, "bpm": 89},
+    {"path": "music/vibe_ace.mp3", "title": "Vibe Ace", "seconds": 61.44, "bpm": 130},
+    {"path": "music/waunobe_march.mp3", "title": "Waunobe March", "seconds": 92.95, "bpm": 102},
+    {"path": "music/white.mp3", "title": "White", "seconds": 184.66, "bpm": null}
+  ]
+}

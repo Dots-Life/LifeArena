@@ -1,0 +1,468 @@
+{
+ "version": "1.0",
+ "note": "HDRI environment maps for world lighting, plus CC0 furniture and decor as glTF with PBR textures. size_m is the measured bounding box in metres.",
+ "hdri": [
+  {
+   "path": "hdri/kloppenheim_02_puresky_1k.hdr",
+   "title": "Kloppenheim 02 (Pure Sky)",
+   "notes": "clear midday sky, hard sun"
+  },
+  {
+   "path": "hdri/farmland_overcast_1k.hdr",
+   "title": "Farmland Overcast",
+   "notes": "soft overcast daylight, no hard shadows"
+  },
+  {
+   "path": "hdri/evening_road_01_puresky_1k.hdr",
+   "title": "Evening Road 01 (Pure Sky)",
+   "notes": "low warm sun, long shadows"
+  },
+  {
+   "path": "hdri/studio_small_09_1k.hdr",
+   "title": "Studio Small 09",
+   "notes": "neutral indoor studio light"
+  }
+ ],
+ "models": [
+  {
+   "slug": "mid_century_lounge_chair",
+   "category": "seating",
+   "title": "Mid Century Lounge Chair",
+   "gltf": "models/mid_century_lounge_chair/mid_century_lounge_chair_1k.gltf",
+   "size_m": [
+    1.009,
+    1.19,
+    1.169
+   ]
+  },
+  {
+   "slug": "modern_arm_chair_01",
+   "category": "seating",
+   "title": "Modern Arm Chair 01",
+   "gltf": "models/modern_arm_chair_01/modern_arm_chair_01_1k.gltf",
+   "size_m": [
+    0.82,
+    0.987,
+    1.023
+   ]
+  },
+  {
+   "slug": "sofa_02",
+   "category": "seating",
+   "title": "Sofa 02",
+   "gltf": "models/sofa_02/sofa_02_1k.gltf",
+   "size_m": [
+    1.807,
+    0.818,
+    0.709
+   ]
+  },
+  {
+   "slug": "sofa_03",
+   "category": "seating",
+   "title": "Sofa 03",
+   "gltf": "models/sofa_03/sofa_03_1k.gltf",
+   "size_m": [
+    2.731,
+    0.925,
+    1.118
+   ]
+  },
+  {
+   "slug": "Ottoman_01",
+   "category": "seating",
+   "title": "Ottoman 01",
+   "gltf": "models/Ottoman_01/Ottoman_01_1k.gltf",
+   "size_m": [
+    0.885,
+    0.621,
+    0.624
+   ]
+  },
+  {
+   "slug": "dining_chair_02",
+   "category": "seating",
+   "title": "Dining Chair 02",
+   "gltf": "models/dining_chair_02/dining_chair_02_1k.gltf",
+   "size_m": [
+    0.434,
+    0.576,
+    0.973
+   ]
+  },
+  {
+   "slug": "bar_chair_round_01",
+   "category": "seating",
+   "title": "Bar Chair Round 01",
+   "gltf": "models/bar_chair_round_01/bar_chair_round_01_1k.gltf",
+   "size_m": [
+    0.483,
+    0.486,
+    0.751
+   ]
+  },
+  {
+   "slug": "metal_stool_02",
+   "category": "seating",
+   "title": "Metal Stool 02",
+   "gltf": "models/metal_stool_02/metal_stool_02_1k.gltf",
+   "size_m": [
+    0.448,
+    0.473,
+    0.458
+   ]
+  },
+  {
+   "slug": "painted_wooden_bench",
+   "category": "seating",
+   "title": "Painted Wooden Bench",
+   "gltf": "models/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+   "size_m": [
+    1.165,
+    0.497,
+    0.889
+   ]
+  },
+  {
+   "slug": "modern_coffee_table_01",
+   "category": "table",
+   "title": "Modern Coffee Table 01",
+   "gltf": "models/modern_coffee_table_01/modern_coffee_table_01_1k.gltf",
+   "size_m": [
+    0.6,
+    1.202,
+    0.39
+   ]
+  },
+  {
+   "slug": "modern_coffee_table_02",
+   "category": "table",
+   "title": "Modern Coffee Table 02",
+   "gltf": "models/modern_coffee_table_02/modern_coffee_table_02_1k.gltf",
+   "size_m": [
+    1.199,
+    1.2,
+    0.369
+   ]
+  },
+  {
+   "slug": "coffee_table_round_01",
+   "category": "table",
+   "title": "Coffee Table Round 01",
+   "gltf": "models/coffee_table_round_01/coffee_table_round_01_1k.gltf",
+   "size_m": [
+    1.301,
+    1.301,
+    0.491
+   ]
+  },
+  {
+   "slug": "dining_table",
+   "category": "table",
+   "title": "Dining Table",
+   "gltf": "models/dining_table/dining_table_1k.gltf",
+   "size_m": [
+    2.256,
+    1.39,
+    0.877
+   ]
+  },
+  {
+   "slug": "side_table_01",
+   "category": "table",
+   "title": "Side Table 01",
+   "gltf": "models/side_table_01/side_table_01_1k.gltf",
+   "size_m": [
+    0.55,
+    0.45,
+    0.551
+   ]
+  },
+  {
+   "slug": "side_table_tall_01",
+   "category": "table",
+   "title": "Side Table Tall 01",
+   "gltf": "models/side_table_tall_01/side_table_tall_01_1k.gltf",
+   "size_m": [
+    0.384,
+    0.384,
+    0.761
+   ]
+  },
+  {
+   "slug": "round_wooden_table_01",
+   "category": "table",
+   "title": "Round Wooden Table 01",
+   "gltf": "models/round_wooden_table_01/round_wooden_table_01_1k.gltf",
+   "size_m": [
+    1.399,
+    1.399,
+    1.005
+   ]
+  },
+  {
+   "slug": "wooden_table_02",
+   "category": "table",
+   "title": "Wooden Table 02",
+   "gltf": "models/wooden_table_02/wooden_table_02_1k.gltf",
+   "size_m": [
+    1.134,
+    0.706,
+    0.8
+   ]
+  },
+  {
+   "slug": "modern_wooden_cabinet",
+   "category": "table",
+   "title": "Modern Wooden Cabinet",
+   "gltf": "models/modern_wooden_cabinet/modern_wooden_cabinet_1k.gltf",
+   "size_m": [
+    2.44,
+    0.52,
+    0.68
+   ]
+  },
+  {
+   "slug": "steel_frame_shelves_01",
+   "category": "storage",
+   "title": "Steel Frame Shelves 01",
+   "gltf": "models/steel_frame_shelves_01/steel_frame_shelves_01_1k.gltf",
+   "size_m": [
+    10.974,
+    5.021,
+    21.405
+   ]
+  },
+  {
+   "slug": "steel_frame_shelves_02",
+   "category": "storage",
+   "title": "Steel Frame Shelves 02",
+   "gltf": "models/steel_frame_shelves_02/steel_frame_shelves_02_1k.gltf",
+   "size_m": [
+    0.593,
+    0.502,
+    2.142
+   ]
+  },
+  {
+   "slug": "wooden_display_shelves_01",
+   "category": "storage",
+   "title": "Wooden Display Shelves 01",
+   "gltf": "models/wooden_display_shelves_01/wooden_display_shelves_01_1k.gltf",
+   "size_m": [
+    0.372,
+    1.078,
+    1.556
+   ]
+  },
+  {
+   "slug": "drawer_cabinet",
+   "category": "storage",
+   "title": "Drawer Cabinet",
+   "gltf": "models/drawer_cabinet/drawer_cabinet_1k.gltf",
+   "size_m": [
+    1.141,
+    0.488,
+    1.881
+   ]
+  },
+  {
+   "slug": "modern_ceiling_lamp_01",
+   "category": "lighting",
+   "title": "Modern Ceiling Lamp 01",
+   "gltf": "models/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf",
+   "size_m": [
+    0.432,
+    0.432,
+    0.952
+   ]
+  },
+  {
+   "slug": "desk_lamp_arm_01",
+   "category": "lighting",
+   "title": "Desk Lamp Arm 01",
+   "gltf": "models/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+   "size_m": [
+    0.202,
+    0.614,
+    0.893
+   ]
+  },
+  {
+   "slug": "potted_plant_01",
+   "category": "plant",
+   "title": "Potted Plant 01",
+   "gltf": "models/potted_plant_01/potted_plant_01_1k.gltf",
+   "size_m": [
+    0.587,
+    0.634,
+    1.35
+   ]
+  },
+  {
+   "slug": "potted_plant_02",
+   "category": "plant",
+   "title": "Potted Plant 02",
+   "gltf": "models/potted_plant_02/potted_plant_02_1k.gltf",
+   "size_m": [
+    0.701,
+    0.657,
+    0.841
+   ]
+  },
+  {
+   "slug": "potted_plant_04",
+   "category": "plant",
+   "title": "Potted Plant 04",
+   "gltf": "models/potted_plant_04/potted_plant_04_1k.gltf",
+   "size_m": [
+    0.168,
+    0.185,
+    0.267
+   ]
+  },
+  {
+   "slug": "calathea_orbifolia_01",
+   "category": "plant",
+   "title": "Calathea Orbifolia 01",
+   "gltf": "models/calathea_orbifolia_01/calathea_orbifolia_01_1k.gltf",
+   "size_m": [
+    2.492,
+    1.194,
+    0.424
+   ]
+  },
+  {
+   "slug": "anthurium_botany_01",
+   "category": "plant",
+   "title": "Anthurium Botany 01",
+   "gltf": "models/anthurium_botany_01/anthurium_botany_01_1k.gltf",
+   "size_m": [
+    2.796,
+    1.798,
+    0.5
+   ]
+  },
+  {
+   "slug": "ceramic_vase_01",
+   "category": "decor",
+   "title": "Ceramic Vase 01",
+   "gltf": "models/ceramic_vase_01/ceramic_vase_01_1k.gltf",
+   "size_m": [
+    0.204,
+    0.204,
+    0.4
+   ]
+  },
+  {
+   "slug": "ceramic_vase_02",
+   "category": "decor",
+   "title": "Ceramic Vase 02",
+   "gltf": "models/ceramic_vase_02/ceramic_vase_02_1k.gltf",
+   "size_m": [
+    0.218,
+    0.218,
+    0.309
+   ]
+  },
+  {
+   "slug": "ceramic_vase_03",
+   "category": "decor",
+   "title": "Ceramic Vase 03",
+   "gltf": "models/ceramic_vase_03/ceramic_vase_03_1k.gltf",
+   "size_m": [
+    0.112,
+    0.112,
+    0.414
+   ]
+  },
+  {
+   "slug": "book_encyclopedia_set_01",
+   "category": "decor",
+   "title": "Book Encyclopedia Set 01",
+   "gltf": "models/book_encyclopedia_set_01/book_encyclopedia_set_01_1k.gltf",
+   "size_m": [
+    0.551,
+    0.163,
+    0.237
+   ]
+  },
+  {
+   "slug": "throw_pillows_01",
+   "category": "decor",
+   "title": "Throw Pillows 01",
+   "gltf": "models/throw_pillows_01/throw_pillows_01_1k.gltf",
+   "size_m": [
+    0.94,
+    0.452,
+    0.45
+   ]
+  },
+  {
+   "slug": "wicker_basket_01",
+   "category": "decor",
+   "title": "Wicker Basket 01",
+   "gltf": "models/wicker_basket_01/wicker_basket_01_1k.gltf",
+   "size_m": [
+    0.383,
+    0.295,
+    0.117
+   ]
+  },
+  {
+   "slug": "wooden_bowl_01",
+   "category": "decor",
+   "title": "Wooden Bowl 01",
+   "gltf": "models/wooden_bowl_01/wooden_bowl_01_1k.gltf",
+   "size_m": [
+    0.313,
+    0.309,
+    0.094
+   ]
+  },
+  {
+   "slug": "hanging_picture_frame_01",
+   "category": "decor",
+   "title": "Hanging Picture Frame 01",
+   "gltf": "models/hanging_picture_frame_01/hanging_picture_frame_01_1k.gltf",
+   "size_m": [
+    0.594,
+    0.016,
+    0.841
+   ]
+  },
+  {
+   "slug": "hanging_picture_frame_02",
+   "category": "decor",
+   "title": "Hanging Picture Frame 02",
+   "gltf": "models/hanging_picture_frame_02/hanging_picture_frame_02_1k.gltf",
+   "size_m": [
+    0.752,
+    0.033,
+    0.5
+   ]
+  },
+  {
+   "slug": "wall_clock",
+   "category": "decor",
+   "title": "Wall Clock",
+   "gltf": "models/wall_clock/wall_clock_1k.gltf",
+   "size_m": [
+    0.32,
+    0.047,
+    0.32
+   ]
+  },
+  {
+   "slug": "Television_01",
+   "category": "decor",
+   "title": "Television 01",
+   "gltf": "models/Television_01/Television_01_1k.gltf",
+   "size_m": [
+    0.6,
+    0.471,
+    0.457
+   ]
+  }
+ ]
+}

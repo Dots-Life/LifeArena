@@ -1,0 +1,82 @@
+schema_version = "1.4"
+
+# Only /output is collected: final.png, page_01.png onwards, plan.md,
+# sources.json and source/. Everything else is scratch.
+artifacts = [
+    { source = "/output", destination = "output" },
+]
+
+[task]
+name = "life-arena/arena-travel-planning"
+version = "0.1.0"
+description = "Open-ended travel request: research the trip, then draw the plan as pictures."
+
+[metadata]
+domain = "travel_planning"
+origin = "arena-upload"
+tool_schema_version = "1.0"
+
+# Travel planning uses the shared six-hour agent budget.
+[agent]
+timeout_sec = 21600
+user = "arena"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "separate"
+
+# The grader gets a small offline sandbox of its own. It sees only Harbor's
+# collected /artifacts: no network, no tool keys, no agent process.
+[verifier.environment]
+cpus = 1
+memory_mb = 2048
+storage_mb = 8192
+network_mode = "no-network"
+workdir = "/tests"
+
+# The research is the task, so the sandbox reaches the internet: the search and
+# reading tools, the dots query services and the remote photos a page loads.
+[environment]
+build_timeout_sec = 2400
+cpus = 8
+memory_mb = 65536
+storage_mb = 20480
+network_mode = "public"
+workdir = "/work"
+# frontend-design, baked into the image. The arena run paths declare no
+# skills of their own, so the task names it, as it names its MCP servers.
+skills_dir = "/opt/travel/skills"
+
+# The two keys are resolved from the host when the sandbox is created and so
+# are readable by the entrant, like BLENDERKIT_API_KEY in the interior domain.
+# arena-prepare-tools copies them into the file the web tools read.
+[environment.env]
+ARENA_ASSETS = "/task/assets"
+ARENA_WORK = "/work"
+ARENA_OUTPUT = "/output"
+PLAYWRIGHT_BROWSERS_PATH = "/opt/ms-playwright"
+SERPERDEV_TOKEN = "${SERPERDEV_TOKEN}"
+JINA_TOKEN = "${JINA_TOKEN}"
+
+# A server's name is part of every tool name the model sees
+# (mcp__life-dots__get_poi), so renaming one changes the task. The dots server
+# lists only the tools whose probe passed in arena-prepare-tools' report and
+# trusts a report only for exactly its own --enable set, so the two lists stay
+# the same.
+[[environment.mcp_servers]]
+name = "life-web-search"
+transport = "stdio"
+command = "python3"
+args = ["/opt/travel/mcp/life-web-mcp.py", "--enable", "web_search", "--credential-file", "/tmp/life-web/credentials.json"]
+
+[[environment.mcp_servers]]
+name = "life-web-read"
+transport = "stdio"
+command = "python3"
+args = ["/opt/travel/mcp/life-web-mcp.py", "--enable", "web_read", "--credential-file", "/tmp/life-web/credentials.json"]
+
+[[environment.mcp_servers]]
+name = "life-dots"
+transport = "stdio"
+command = "python3"
+args = ["/opt/travel/mcp/life-dots-mcp.py", "--report", "/tmp/life-dots/health.json", "--enable", "fetch_note", "--enable", "fetch_poi", "--enable", "get_distance", "--enable", "get_poi", "--enable", "get_poi_nearby", "--enable", "get_weather_info", "--enable", "search_xhs"]

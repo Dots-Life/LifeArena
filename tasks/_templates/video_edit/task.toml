@@ -1,0 +1,48 @@
+schema_version = "1.4"
+
+# Only /output is collected. /work/project.json was a leftover from the
+# semantic-toolset era; nothing produces it now, and asking for it filled every
+# trial log with a FileNotFoundException that looked like a real failure.
+artifacts = [
+    { source = "/output", destination = "output" },
+]
+
+[task]
+name = "life-arena/arena-video-edit"
+version = "0.2.0"
+description = "Open-ended video editing brief with user-supplied footage."
+
+[metadata]
+domain = "video_edit"
+origin = "arena-upload"
+tool_schema_version = "1.0"
+
+[agent]
+timeout_sec = 21600
+user = "arena"
+
+[verifier]
+timeout_sec = 420
+environment_mode = "separate"
+
+# The grader gets a smaller, offline sandbox of its own. It sees only Harbor's
+# collected /artifacts, never /task/assets, the agent process or model secrets.
+[verifier.environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+network_mode = "no-network"
+workdir = "/tests"
+
+[environment]
+build_timeout_sec = 2400
+cpus = 8
+memory_mb = 65536
+storage_mb = 16384
+network_mode = "no-network"
+workdir = "/work"
+
+[environment.env]
+ARENA_ASSETS = "/task/assets"
+ARENA_WORK = "/work"
+ARENA_OUTPUT = "/output"

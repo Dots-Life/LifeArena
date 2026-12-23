@@ -1,0 +1,58 @@
+schema_version = "1.4"
+
+# Template, not valid TOML on its own: scripts/tasks/build_animation_tasks.py fills
+# in {name}, {description}, {category} and {image}. Only /output is collected.
+artifacts = [
+    { source = "/output", destination = "output" },
+]
+
+[task]
+name = {name}
+version = "1.0.0"
+description = {description}
+
+[metadata]
+domain = "animation"
+animation_category = {category}
+origin = "animation-arena"
+
+[agent]
+# Six hours of wall time, as on the initial leaderboard. The prompt does not state
+# the budget, and the run config sets no turn limit.
+timeout_sec = 21600
+user = "arena"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "separate"
+
+# The verifier runs offline in its own sandbox and sees only the collected /output.
+[verifier.environment]
+docker_image = {image}
+cpus = 2
+memory_mb = 8192
+storage_mb = 16384
+workdir = "/tests"
+network_mode = "no-network"
+
+[environment]
+docker_image = {image}
+build_timeout_sec = 1200
+cpus = 8
+memory_mb = 65536
+storage_mb = 32768
+workdir = "/work"
+# Public network: models may install packages, read docs and, for song MVs,
+# fetch the song audio. The prompt forbids downloading ready-made art or video.
+network_mode = "public"
+
+[environment.env]
+ARENA_ASSETS = "/task/assets"
+ARENA_WORK = "/work"
+ARENA_OUTPUT = "/output"
+CHROME_PATH = "/usr/bin/chromium"
+NODE_PATH = "/opt/animation/node/node_modules"
+ARENA_ANIMATION_RUNTIME = "/opt/animation/public-runtime"
+PATH = "/opt/animation/venv/bin:/opt/animation/node/node_modules/.bin:/usr/local/bin:/usr/bin:/bin"
+OMP_NUM_THREADS = "4"
+OPENBLAS_NUM_THREADS = "4"

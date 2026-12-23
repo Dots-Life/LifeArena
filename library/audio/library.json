@@ -1,0 +1,386 @@
+{
+  "version": "1.0",
+  "note": "Material you may use in the edit. Duration and bpm are facts about the file, like anything ffprobe reports; which track suits which footage is yours to decide.",
+  "music": [
+    {
+      "path": "music/brittle_rille.mp3",
+      "title": "Brittle Rille",
+      "seconds": 229.15,
+      "bpm": 88,
+      "genre": "Contemporary",
+      "mood": [
+        "Bright",
+        "Calming",
+        "Mysterious"
+      ],
+      "instruments": "Bass, Music Box, Cello",
+      "description": "Quirky rhythms. Raw production. ",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/cattails.mp3",
+      "title": "Cattails",
+      "seconds": 159.03,
+      "bpm": 77,
+      "genre": "Contemporary",
+      "mood": [
+        "Bouncy",
+        "Calming",
+        "Relaxed"
+      ],
+      "instruments": "Banjo, Accordion, Guitar, Erhu, Violins",
+      "description": "An acoustic guitar and a banjo create a drifting lull as an accordion and erhu play a languid melody. The accordion is slightly forceful, while the tremolo of the erhu is uncertain, creating an intertwined dialogue of two vastly different characters. The piece is calm and pensive, with subtle notes of East Asian and Country Western influences. ",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/cello_suite_1_in_g_prelude.mp3",
+      "title": "Cello Suite #1 in G - Prelude",
+      "seconds": 128.9,
+      "bpm": 88,
+      "genre": "Classical",
+      "mood": [
+        "Bright",
+        "Calming",
+        "Relaxed"
+      ],
+      "instruments": "Dulcimer",
+      "description": "Bach's famous cello suite as played on a dulcimer. BWV 1007",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/chipper_doodle_v2.mp3",
+      "title": "Chipper Doodle v2",
+      "seconds": 172.25,
+      "bpm": 92,
+      "genre": "Electronica",
+      "mood": [
+        "Bouncy",
+        "Bright",
+        "Grooving",
+        "Uplifting"
+      ],
+      "instruments": "Synths, Percussion, Piano",
+      "description": "Happy little tune with asynchronous edits, and unexpected modulations. ",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/continue_life.mp3",
+      "title": "Continue Life",
+      "seconds": 114.05,
+      "bpm": null,
+      "genre": "Contemporary",
+      "mood": [
+        "Relaxed",
+        "Calming",
+        "Uplifting"
+      ],
+      "instruments": "Piano",
+      "description": "Solo new-age piano.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/dirt_rhodes.mp3",
+      "title": "Dirt Rhodes",
+      "seconds": 120.06,
+      "bpm": 82,
+      "genre": "Blues",
+      "mood": [
+        "Grooving",
+        "Mysterious"
+      ],
+      "instruments": "Kit, EP, Piano",
+      "description": "A slow blues piece with prominent kit.  Actual Mark I Stage Piano used in this recording.  EP used throughout in the background.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/eighties_action.mp3",
+      "title": "Eighties Action",
+      "seconds": 170.97,
+      "bpm": 132,
+      "genre": "Rock",
+      "mood": [
+        "Driving",
+        "Action"
+      ],
+      "instruments": "Synth",
+      "description": "Super 1980's-style synth action. Something like one might intro a sports team to, or maybe a late-night radio show. It picks up about 1/3 of the way in...",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/fluffing_a_duck.mp3",
+      "title": "Fluffing a Duck",
+      "seconds": 67.37,
+      "bpm": 122,
+      "genre": "Unclassifiable",
+      "mood": [
+        "Bouncy",
+        "Bright",
+        "Humorous"
+      ],
+      "instruments": "Tuba, Flute, Trombones, Bass Clarinet, Clarinet, Percussion",
+      "description": "A trombone plays a humorous melody alongside timpanis and a variety of woodwind instruments. This music is suited for a short theme for a comedic piece that relies on visual jokes.  2 Small versions in one file. ",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/groove_grove.mp3",
+      "title": "Groove Grove",
+      "seconds": 205.77,
+      "bpm": 70,
+      "genre": "Jazz",
+      "mood": [
+        "Calming",
+        "Grooving",
+        "Mysterious",
+        "Relaxed"
+      ],
+      "instruments": "Percussion, Electric Piano, Synth",
+      "description": "Background music for ethereal storytelling. It maintains interest, without driving and usurping attention away from the story or visuals. ",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/how_it_begins.mp3",
+      "title": "How it Begins",
+      "seconds": 190.07,
+      "bpm": 96,
+      "genre": "Electronica",
+      "mood": [
+        "Bouncy",
+        "Bright",
+        "Uplifting"
+      ],
+      "instruments": "Synths, Kit",
+      "description": "Rounded quantized synths with a happy happy backbeat. This is quite happy.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/i_feel_you.mp3",
+      "title": "I Feel You",
+      "seconds": 188.06,
+      "bpm": 120,
+      "genre": "Rock",
+      "mood": [
+        "Driving",
+        "Grooving"
+      ],
+      "instruments": "Guitar, Bass, Kit, Piano",
+      "description": "A sort of backgroundy 1980's-ish dreamy rock fusion thingee.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/impact_prelude.mp3",
+      "title": "Impact Prelude",
+      "seconds": 202.97,
+      "bpm": 80,
+      "genre": "Unclassifiable",
+      "mood": [
+        "Calming",
+        "Grooving",
+        "Mysterious"
+      ],
+      "instruments": "Percussion, Guitar, Synths",
+      "description": "1 of 6. Chill opening theme with lots of percussion bits.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/living_voyage.mp3",
+      "title": "Living Voyage",
+      "seconds": 208.59,
+      "bpm": 122,
+      "genre": "World",
+      "mood": [
+        "Bright",
+        "Calming",
+        "Mysterious"
+      ],
+      "instruments": "Flute, Percussion, Synths, Choir",
+      "description": "Earthy and yet urban with a mix of personal and epic. This is a hybrid in all senses. Major uplift at 40 seconds in. Drops back down for another feel at 1:10. ",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/motivator.mp3",
+      "title": "Motivator",
+      "seconds": 237.82,
+      "bpm": 126,
+      "genre": "Rock",
+      "mood": [
+        "Bouncy",
+        "Bright",
+        "Driving",
+        "Uplifting"
+      ],
+      "instruments": "Bass, Kit, Synths",
+      "description": "Classic style corporate-presentation rock piece.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/night_cave.mp3",
+      "title": "Night Cave",
+      "seconds": 110.21,
+      "bpm": 104,
+      "genre": "African",
+      "mood": [
+        "Calming",
+        "Grooving",
+        "Mystical",
+        "Relaxed"
+      ],
+      "instruments": "Kalimba, Marimba, Percussion",
+      "description": "Loose groove with a nice active bell part, and an overloud kalimba. ",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/nu_flute.mp3",
+      "title": "Nu Flute",
+      "seconds": 82.81,
+      "bpm": 60,
+      "genre": "World",
+      "mood": [
+        "Calming",
+        "Relaxed",
+        "Somber",
+        "Uplifting"
+      ],
+      "instruments": "Flute, Strings",
+      "description": "Eastern flute-like reed-like instrument - the Dizi. ",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/on_the_passing_of_time.mp3",
+      "title": "On the Passing of Time",
+      "seconds": 225.04,
+      "bpm": 80,
+      "genre": "Contemporary",
+      "mood": [
+        "Calming",
+        "Mystical",
+        "Somber"
+      ],
+      "instruments": "Piano",
+      "description": "A slow somber piano piece. Small amount of reverb to the notes.  Ends early, last 20 seconds dedicated to a fadeout.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/semi_funk.mp3",
+      "title": "Semi-Funk",
+      "seconds": 128.08,
+      "bpm": 82,
+      "genre": "Jazz",
+      "mood": [
+        "Grooving"
+      ],
+      "instruments": "Kit, Tenor Sax, Trumpet, Bass, Bari Sax",
+      "description": "Horn Section with a couple of solos. Nice hook, and the upright bass is beautiful.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/smooth_move.mp3",
+      "title": "Smooth Move",
+      "seconds": 64.05,
+      "bpm": 120,
+      "genre": "Funk",
+      "mood": [
+        "Driving",
+        "Grooving"
+      ],
+      "instruments": "Bass, High Hat, Snare",
+      "description": "A Simple Bass Groove with High Hat and Snare behind it. The repeated bass line is good for dancing.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/stringed_disco.mp3",
+      "title": "Stringed Disco",
+      "seconds": 174.97,
+      "bpm": 118,
+      "genre": "Disco",
+      "mood": [
+        "Driving",
+        "Bright"
+      ],
+      "instruments": "Kit, Bass, Strings, EP, Wah Guitar",
+      "description": "Wah guitar, strings, octave jumping bass, and THE disco beat.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/the_forest_and_the_trees.mp3",
+      "title": "The Forest and the Trees",
+      "seconds": 94.25,
+      "bpm": 89,
+      "genre": "Contemporary",
+      "mood": [
+        "Bright",
+        "Relaxed"
+      ],
+      "instruments": "Clarinet, Trombones, Glock, Flute",
+      "description": "A peaceful exploration of the interplay between woodwinds weaving through a melody, underscored by soft brass chords. The music evokes scenes of nature, acceptance, and quietude.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/vibe_ace.mp3",
+      "title": "Vibe Ace",
+      "seconds": 61.44,
+      "bpm": 130,
+      "genre": "Jazz",
+      "mood": [
+        "Bouncy",
+        "Grooving",
+        "Relaxed"
+      ],
+      "instruments": "Vibres, Bass, Kit, Synths",
+      "description": "Starts more synthy ends more organic. ",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/waunobe_march.mp3",
+      "title": "Waunobe March",
+      "seconds": 92.95,
+      "bpm": 102,
+      "genre": "Unclassifiable",
+      "mood": [
+        "Bouncy",
+        "Bright",
+        "Driving"
+      ],
+      "instruments": "Trumpets, Trombones, Tuba, Flutes, Clarinets, Piccolo, Snares, Bass Drum, Alto Sax, Tenor Sax, Bari Sax",
+      "description": "A simple march as played by a semi-competent 23-piece ensemble.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    },
+    {
+      "path": "music/white.mp3",
+      "title": "White",
+      "seconds": 184.66,
+      "bpm": null,
+      "genre": "Contemporary",
+      "mood": [
+        "Relaxed",
+        "Calming"
+      ],
+      "instruments": "Piano",
+      "description": "Easy flowing with highly differentiated right and left hand parts.",
+      "licence": "CC BY 4.0",
+      "attribution_required": true
+    }
+  ]
+}
